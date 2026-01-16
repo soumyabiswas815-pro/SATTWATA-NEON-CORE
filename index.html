@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NEON CORE – Gaming Hardware Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===================== STYLE ===================== -->
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background: radial-gradient(circle at top, #0a0f1f, #02030a);
+  color:#ffffff;
+  overflow-x:hidden;
+}
+
+/* ---------- HEADER ---------- */
+header{
+  padding:30px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#0f1a3d,#050914);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+header h1{
+  font-size:42px;
+  letter-spacing:2px;
+  color:#00e5ff;
+}
+
+header p{
+  opacity:.8;
+  margin-top:6px;
+}
+
+/* ---------- CART ICON ---------- */
+.cart-icon{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:#00e5ff;
+  color:#000;
+  padding:12px 18px;
+  border-radius:30px;
+  font-weight:700;
+  cursor:pointer;
+  z-index:999;
+  box-shadow:0 10px 25px rgba(0,229,255,.4);
+}
+
+/* ---------- PRODUCTS ---------- */
+.products{
+  padding:50px 30px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:linear-gradient(160deg,#0d1430,#050914);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,.7);
+  transition:.4s;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 30px 60px rgba(0,229,255,.25);
+}
+
+.card img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+}
+
+.card-body{
+  padding:18px;
+}
+
+.card-body h3{
+  font-size:20px;
+  color:#00e5ff;
+}
+
+.card-body p{
+  font-size:14px;
+  opacity:.85;
+  margin:8px 0;
+}
+
+.price{
+  font-size:20px;
+  font-weight:700;
+  margin:10px 0;
+}
+
+/* ---------- BUTTONS ---------- */
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.add{
+  background:#00e5ff;
+  color:#000;
+  margin-bottom:10px;
+}
+
+.buy{
+  background:#1aff65;
+  color:#000;
+}
+
+/* ---------- MODALS ---------- */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:2000;
+}
+
+.box{
+  background:linear-gradient(160deg,#0d1430,#050914);
+  padding:25px;
+  border-radius:18px;
+  width:330px;
+  animation:pop .5s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.box h3{
+  text-align:center;
+  margin-bottom:15px;
+  color:#00e5ff;
+}
+
+.box input,
+.box textarea{
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+}
+
+.box img{
+  width:220px;
+  display:block;
+  margin:10px auto;
+}
+
+.close{
+  background:#ff3b3b;
+  color:#fff;
+  margin-top:10px;
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+  text-align:center;
+  padding:25px;
+  opacity:.6;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:600px){
+  header h1{font-size:32px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>NEON CORE</h1>
+  <p>Elite Gaming Hardware & PC Setup Store</p>
+</header>
+
+<div class="cart-icon" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</div>
+
+<section class="products" id="products"></section>
+
+<!-- ===================== CART MODAL ===================== -->
+<div class="modal" id="cartModal">
+  <div class="box">
+    <h3>Your Cart</h3>
+    <p id="cartText">Items: 0</p>
+    <button class="buy" onclick="openAddress()">Checkout</button>
+    <button class="close" onclick="closeAll()">Close</button>
+  </div>
+</div>
+
+<!-- ===================== ADDRESS MODAL ===================== -->
+<div class="modal" id="addressModal">
+  <div class="box">
+    <h3>Delivery Details</h3>
+    <input id="name" placeholder="Full Name">
+    <input id="mobile" placeholder="Mobile Number">
+    <textarea id="address" placeholder="Full Address"></textarea>
+    <button class="buy" onclick="openPayment()">Continue</button>
+    <button class="close" onclick="closeAll()">Cancel</button>
+  </div>
+</div>
+
+<!-- ===================== PAYMENT MODAL ===================== -->
+<div class="modal" id="paymentModal">
+  <div class="box">
+    <h3>Scan & Pay (UPI)</h3>
+    <!-- CHANGE QR IMAGE HERE -->
+    <img src="images/sattawataqr.png" alt="UPI QR">
+    <p style="text-align:center;opacity:.8">UPI / Bank Transfer</p>
+    <button class="buy" onclick="paymentSuccess()">Payment Done</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 NEON CORE – Gaming Hardware Store
+</footer>
+
+<!-- ===================== SCRIPT ===================== -->
+<script>
+/*
+  👉 IMAGE PATH EDIT GUIDE
+  Replace images inside the "images/" folder:
+  Example:
+  images/cpu.jpg
+  images/gpu.jpg
+  images/cooling.jpg
+*/
+
+const items = [
+  ["Intel Core i9 Processor","images/cpu.jpg","Extreme performance processor for high-end gaming and streaming.",54999],
+  ["AMD Ryzen 9 CPU","images/ryzen.jpg","Multi-core powerhouse for competitive gaming builds.",49999],
+  ["NVIDIA RTX 4080 GPU","images/gpu.jpg","Next-gen graphics card with ray tracing and DLSS.",89999],
+  ["Liquid CPU Cooler","images/cooling.jpg","RGB liquid cooling system for stable overclocking.",12999],
+  ["Gaming Motherboard","images/motherboard.jpg","High-speed motherboard with advanced VRM cooling.",24999],
+  ["32GB RGB RAM","images/ram.jpg","High-frequency DDR4/DDR5 RAM for smooth gameplay.",15999],
+  ["1TB NVMe SSD","images/ssd.jpg","Ultra-fast storage for instant load times.",9999],
+  ["750W Gold PSU","images/psu.jpg","Efficient power supply with full protection.",10999],
+  ["Gaming Cabinet","images/cabinet.jpg","Airflow-optimized RGB gaming case.",13999],
+  ["RGB Cooling Fans","images/fans.jpg","High-performance fans with customizable lighting.",5999]
+];
+
+let cart = 0;
+const products = document.getElementById("products");
+
+items.forEach(i=>{
+  products.innerHTML += `
+  <div class="card">
+    <img src="${i[1]}" alt="${i[0]}">
+    <div class="card-body">
+      <h3>${i[0]}</h3>
+      <p>${i[2]}</p>
+      <div class="price">₹${i[3]}</div>
+      <button class="add" onclick="addCart()">Add to Cart</button>
+      <button class="buy" onclick="openAddress()">Buy Now</button>
+    </div>
+  </div>`;
+});
+
+function addCart(){
+  cart++;
+  document.getElementById("count").innerText = cart;
+}
+
+function openCart(){
+  document.getElementById("cartModal").style.display="flex";
+  document.getElementById("cartText").innerText="Items: "+cart;
+}
+
+function openAddress(){
+  closeAll();
+  document.getElementById("addressModal").style.display="flex";
+}
+
+function openPayment(){
+  if(!mobile.value || !address.value){
+    alert("Please fill all details");
+    return;
+  }
+  closeAll();
+  document.getElementById("paymentModal").style.display="flex";
+}
+
+function paymentSuccess(){
+  alert("Payment Successful! Order Confirmed.");
+  cart=0;
+  document.getElementById("count").innerText=0;
+  closeAll();
+}
+
+function closeAll(){
+  document.querySelectorAll(".modal").forEach(m=>m.style.display="none");
+}
+</script>
+
+</body>
+</html>
